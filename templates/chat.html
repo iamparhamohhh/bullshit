@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL → SQL - {{ role|title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-header">
+            <div class="header-left">
+                <h1>🗄️ NL → SQL</h1>
+                <span class="role-badge role-{{ role }}">{{ role|title }}</span>
+            </div>
+            <div class="header-right">
+                <span class="user-name">{{ user_name }}</span>
+                <button class="btn btn-small" onclick="clearChat()">Clear Chat</button>
+                <button class="btn btn-small" onclick="logout()">Logout</button>
+            </div>
+        </div>
+        
+        <div class="chat-main">
+            <div class="chat-history" id="chatHistory">
+                <div class="welcome-message">
+                    <h2>Welcome, {{ user_name }}!</h2>
+                    <p>Ask questions in natural language and get SQL results instantly.</p>
+                    <div class="examples-section">
+                        <p><strong>Try asking:</strong></p>
+                        <div id="examplesList" class="examples-list"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input type="text" id="questionInput" class="question-input" placeholder="Ask a question in natural language..." autocomplete="off">
+                    <button class="btn btn-primary btn-send" onclick="sendQuestion()">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const ROLE = '{{ role }}';
+        const USER_NAME = '{{ user_name }}';
+    </script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
+

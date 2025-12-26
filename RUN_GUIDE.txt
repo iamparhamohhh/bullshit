@@ -1,0 +1,104 @@
+================================================================================
+HOW TO RUN - SQL PROJECT (Web UI)
+================================================================================
+
+Simple guide for Windows and Linux/Mac - Works great in VSCode!
+
+================================================================================
+PREREQUISITES
+================================================================================
+
+1. Python 3.8+ (check: python --version)
+2. Internet connection
+3. Hugging Face account (free): https://huggingface.co/join
+4. Hugging Face token: https://huggingface.co/settings/tokens
+
+================================================================================
+FIRST TIME SETUP (One-time only)
+================================================================================
+
+WINDOWS:
+--------
+1. Open terminal in VSCode (Ctrl+`) or PowerShell/CMD in project folder
+2. Run: setup_venv.bat
+3. Run: python login_hf.py
+   (Paste your Hugging Face token when prompted)
+
+LINUX/MAC:
+----------
+1. Open terminal in VSCode (Ctrl+`) or terminal in project folder
+2. Run: ./setup_venv.sh
+3. Run: python login_hf.py
+   (Paste your Hugging Face token when prompted)
+
+================================================================================
+RUN THE APP (Every time)
+================================================================================
+
+WINDOWS:
+--------
+Run: run.bat
+Then open: http://localhost:5000
+
+LINUX/MAC:
+----------
+Run: ./run.sh
+Then open: http://localhost:5000
+
+OR MANUALLY (all platforms):
+-----------------------------
+1. Activate venv:
+   Windows:   venv\Scripts\activate
+   Linux/Mac: source venv/bin/activate
+
+2. Run: python web.py
+3. Open: http://localhost:5000
+
+================================================================================
+USING THE APP
+================================================================================
+
+1. Open http://localhost:5000 in your browser
+2. Login as Admin (full access) or select a Customer
+3. Ask questions in natural language:
+   - "How many customers are there?"
+   - "Show all products"
+   - "What are the top 5 products?"
+4. View SQL queries, results, and explanations
+
+Note: Press Ctrl+C twice in the terminal to stop the server
+      (Ctrl+C in other apps won't affect it)
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+"python not found"
+  -> Linux/Mac: Try 'python3'
+  -> Windows: Reinstall Python with "Add to PATH" checked
+
+"venv not found"
+  -> Run setup_venv.bat (Windows) or ./setup_venv.sh (Linux/Mac)
+
+"Hugging Face error"
+  -> Run: python login_hf.py
+
+"Module not found"
+  -> Activate venv, then: pip install -r requirements.txt
+
+"Port 5000 already in use"
+  -> Close other apps using port 5000
+
+================================================================================
+QUICK REFERENCE
+================================================================================
+
+First time:
+  setup_venv.bat (Windows) or ./setup_venv.sh (Linux/Mac)
+  python login_hf.py
+
+Every time:
+  run.bat (Windows) or ./run.sh (Linux/Mac)
+  Open http://localhost:5000
+
+================================================================================

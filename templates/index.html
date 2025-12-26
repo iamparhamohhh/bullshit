@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL → SQL App - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="login-card">
+            <div class="header">
+                <h1>🗄️ NL → SQL App</h1>
+                <p class="subtitle">Natural Language to SQL Query Interface</p>
+            </div>
+            
+            {% if error %}
+            <div class="alert alert-error">{{ error }}</div>
+            {% endif %}
+            
+            <div class="login-options">
+                <div class="login-option">
+                    <h2>👤 Admin</h2>
+                    <p>Full access to all data</p>
+                    <button class="btn btn-primary" onclick="loginAsAdmin()">Login as Admin</button>
+                </div>
+                
+                <div class="login-option">
+                    <h2>👥 Customer</h2>
+                    <p>Limited access to your own data</p>
+                    <div class="customer-form">
+                        <select id="customerSelect" class="form-control">
+                            <option value="">Select customer...</option>
+                        </select>
+                        <input type="password" id="customerPassword" class="form-control" placeholder="Password (default: pass123)" value="pass123">
+                        <button class="btn btn-secondary" onclick="loginAsCustomer()">Login as Customer</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <p>Powered by Llama 3.1 70B - Online Mode</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+</body>
+</html>
+
